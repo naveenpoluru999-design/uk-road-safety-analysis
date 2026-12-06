@@ -1,0 +1,8 @@
+road_surface_conditions_label,total_collisions,fatal_collisions,serious_collisions,ksi_collisions,total_casualties,avg_casualties,share_pct,fatality_rate_pct,ksi_rate_pct
+Flood over 3cm deep,151,4,45,49,198,1.31,0.15,2.65,32.45
+Snow,146,3,40,43,203,1.39,0.14,2.05,29.45
+Wet or damp,22312,348,5775,6123,29204,1.31,21.98,1.56,27.44
+Dry,75679,1078,18851,19929,94608,1.25,74.54,1.42,26.33
+Frost or ice,1261,18,294,312,1558,1.24,1.24,1.43,24.74
+Unknown / Missing,634,2,65,67,704,1.11,0.62,0.32,10.57
+Unknown,1342,0,121,121,1408,1.05,1.32,0.0,9.02

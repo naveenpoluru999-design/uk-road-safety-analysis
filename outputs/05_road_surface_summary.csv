@@ -1,0 +1,8 @@
+road_surface_conditions,collision_count,percentage
+Dry,75679,74.54
+Wet or damp,22312,21.98
+Unknown (self reported),1342,1.32
+Frost or ice,1261,1.24
+Data missing / out of range,634,0.62
+Flood over 3cm deep,151,0.15
+Snow,146,0.14

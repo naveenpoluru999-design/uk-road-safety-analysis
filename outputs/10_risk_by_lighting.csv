@@ -1,0 +1,6 @@
+light_conditions_label,total_collisions,fatal_collisions,serious_collisions,ksi_collisions,total_casualties,avg_casualties,share_pct,fatality_rate_pct,ksi_rate_pct
+Darkness - no lighting,5682,268,1794,2062,8364,1.47,5.6,4.72,36.29
+Darkness - lights unlit,720,19,189,208,923,1.28,0.71,2.64,28.89
+Darkness - lights lit,20705,267,5287,5554,25566,1.23,20.39,1.29,26.82
+Daylight,72814,883,17561,18444,91168,1.25,71.72,1.21,25.33
+Darkness - lighting unknown,1588,16,356,372,1841,1.16,1.56,1.01,23.43

@@ -1,0 +1,7 @@
+road_type_label,total_collisions,fatal_collisions,serious_collisions,ksi_collisions,total_casualties,avg_casualties,share_pct,fatality_rate_pct,ksi_rate_pct
+Single carriageway,74150,1119,19588,20707,92850,1.25,73.04,1.51,27.93
+Dual carriageway,14610,268,3320,3588,19898,1.36,14.39,1.83,24.56
+One way street,2398,6,487,493,2800,1.17,2.36,0.25,20.56
+Slip road,1619,17,307,324,2136,1.32,1.59,1.05,20.01
+Roundabout,6795,43,1280,1323,8113,1.19,6.69,0.63,19.47
+Unknown,1953,0,209,209,2086,1.07,1.92,0.0,10.7

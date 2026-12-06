@@ -1,0 +1,10 @@
+weather_conditions,collision_count,percentage
+Fine no high winds,83405,82.15
+Raining no high winds,10230,10.08
+Other,3314,3.26
+Unknown,2385,2.35
+Raining + high winds,880,0.87
+Fine + high winds,715,0.7
+Fog or mist,342,0.34
+Snowing no high winds,235,0.23
+Snowing + high winds,19,0.02
