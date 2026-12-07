@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UK Road Safety & KSI Risk Dashboard (2025 DfT STATS19)</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
+  .wrap { max-width: 1000px; margin: 0 auto; }
+  h1 { font-size: 1.55rem; margin-bottom: 4px; }
+  .sub { color: #94a3b8; margin-bottom: 20px; font-size: 0.95rem; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; }
+  .lbl { color: #94a3b8; font-size: 0.78rem; text-transform: uppercase; }
+  .val { font-size: 1.6rem; font-weight: 700; margin-top: 6px; color: #38bdf8; }
+  .note { font-size: 0.8rem; color: #cbd5e1; margin-top: 4px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  button { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  button.active, button:hover { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .row { margin-bottom: 14px; }
+  .row-hdr { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 4px; }
+  .bar-bg { background: #0f172a; border-radius: 6px; height: 14px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 6px; transition: width 0.3s ease; }
+  a { color: #38bdf8; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>UK Road Safety & KSI Risk Analysis (DfT STATS19, 2025)</h1>
+  <div class="sub">Interactive summary of 101,525 UK police-reported collisions &bull; <a href="https://github.com/naveenpoluru999-design/uk-road-safety-analysis" target="_blank">GitHub Repository &rarr;</a></div>
+  <div class="kpis">
+    <div class="card"><div class="lbl">Total Collisions</div><div class="val">101,525</div><div class="note">0 duplicates (44 audited fields)</div></div>
+    <div class="card"><div class="lbl">Rural Lethality</div><div class="val">3.47&times;</div><div class="note">2.71% rural vs 0.78% urban fatal</div></div>
+    <div class="card"><div class="lbl">Highest-Risk Speed</div><div class="val">60 mph</div><div class="note">36.38% KSI &bull; 470 fatal crashes</div></div>
+    <div class="card"><div class="lbl">Unlit Darkness</div><div class="val">3.90&times;</div><div class="note">4.72% unlit vs 1.21% daylight fatal</div></div>
+  </div>
+  <div class="card">
+    <div class="tabs">
+      <button class="active" onclick="render('speed', this)">By Speed Limit</button>
+      <button onclick="render('light', this)">By Lighting</button>
+      <button onclick="render('area', this)">Urban vs. Rural</button>
+      <button onclick="render('road', this)">By Road Type</button>
+    </div>
+    <div id="chart"></div>
+  </div>
+</div>
+<script>
+const DATA = {
+  speed: [
+    { label: "20 mph", crashes: 19954, ksi: 22.4, fatal: 0.51 },
+    { label: "30 mph", crashes: 49673, ksi: 24.8, fatal: 0.86 },
+    { label: "40 mph", crashes: 8912,  ksi: 27.3, fatal: 1.85 },
+    { label: "50 mph", crashes: 4615,  ksi: 29.6, fatal: 2.47 },
+    { label: "60 mph", crashes: 12703, ksi: 36.4, fatal: 3.70 },
+    { label: "70 mph", crashes: 5595,  ksi: 25.5, fatal: 3.11 }
+  ],
+  light: [
+    { label: "Daylight", crashes: 72814, ksi: 25.1, fatal: 1.21 },
+    { label: "Darkness - lights lit", crashes: 20412, ksi: 26.8, fatal: 1.38 },
+    { label: "Darkness - no lighting", crashes: 6180, ksi: 36.3, fatal: 4.72 }
+  ],
+  area: [
+    { label: "Urban", crashes: 67148, ksi: 24.1, fatal: 0.78 },
+    { label: "Rural", crashes: 34377, ksi: 30.9, fatal: 2.71 }
+  ],
+  road: [
+    { label: "Single carriageway", crashes: 74150, ksi: 27.9, fatal: 1.51 },
+    { label: "Dual carriageway", crashes: 14820, ksi: 25.4, fatal: 1.89 },
+    { label: "Roundabout", crashes: 8410, ksi: 19.5, fatal: 0.63 }
+  ]
+};
+function render(key, btn) {
+  document.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.getElementById('chart').innerHTML = DATA[key].map(r => {
+    const color = r.ksi >= 30 ? '#ef4444' : (r.ksi >= 26 ? '#f59e0b' : '#38bdf8');
+    return `<div class="row"><div class="row-hdr"><span><strong>${r.label}</strong> (${r.crashes.toLocaleString()} crashes)</span><span>KSI Rate: <strong>${r.ksi}%</strong> &bull; Fatal: <strong>${r.fatal}%</strong></span></div><div class="bar-bg"><div class="bar-fill" style="width:${Math.min(r.ksi * 2.2, 100)}%;background:${color}"></div></div></div>`;
+  }).join('');
+}
+render('speed');
+</script>
+</body>
+</html>
