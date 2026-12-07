@@ -16,3 +16,19 @@ While high-traffic urban streets generate the majority of collision volume, **se
 ## Data Quality Audit
 - **Integrity:** 101,525 rows, 44 columns, 0 duplicate rows, 0 duplicate `accident_index` IDs.
 - **CRaSH Schema Migration:** Routed geographic aggregation to `local_authority_ons_district` (0% missing) after auditing legacy `-1` missing codes in deprecated columns.
+
+## Visual Analysis & Risk Profiles
+
+### Volume vs. Lethality by Speed Limit
+![Volume vs KSI by Speed Limit](outputs/chart_ksi_by_speed_limit.png)
+
+### Lighting Condition Severity Multiplier
+![KSI Rate by Lighting](outputs/chart_ksi_by_lighting.png)
+
+### 24-Hour Collision Volume vs. KSI Rate
+![24-Hour Risk Profile](outputs/chart_hourly_volume_vs_ksi.png)
+
+## Policy & Infrastructure Recommendations
+- **Target Rural 60 mph Single Carriageways:** Focus average-speed enforcement, high-friction surfacing, and bend hazard signage on rural 60 mph routes, which generate the highest fatal crash count (470) despite carrying lower traffic volume than 30 mph urban streets.
+- **Unlit Nighttime Visibility Upgrades:** Prioritize solar road studs, reflective carriageway markings, and junction illumination on unlit rural corridors where fatality rates spike to **4.72%** (3.9x daylight).
+- **Late-Night Enforcement Windows:** Align road policing patrols with overnight hours (00:00–04:59) when collision volume drops but KSI severity peaks.
